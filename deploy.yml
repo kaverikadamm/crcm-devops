@@ -1,0 +1,12 @@
+---
+- hosts: localhost
+  tasks:
+
+    - name: Stop existing container
+      shell: docker stop onest-container || true
+
+    - name: Remove existing container
+      shell: docker rm onest-container || true
+
+    - name: Run Docker Container
+      shell: docker run -d -p 8081:80 --name onest-container onest-static
