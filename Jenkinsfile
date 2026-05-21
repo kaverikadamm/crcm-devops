@@ -15,9 +15,11 @@ pipeline {
             }
         }
 
-        stage('Deploy using Ansible') {
+        stage('Deploy Container') {
             steps {
-                bat 'wsl ansible-playbook deploy.yml'
+                bat 'docker stop onest-container || exit 0'
+                bat 'docker rm onest-container || exit 0'
+                bat 'docker run -d -p 8081:80 --name onest-container onest-static'
             }
         }
     }
