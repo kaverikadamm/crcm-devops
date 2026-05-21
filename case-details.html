@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Case Investigation</title>
+
+<!-- Bootstrap + Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+   body {
+    background: linear-gradient(135deg, #dbeafe, #f0f7ff);
+    font-family: 'Segoe UI', sans-serif;
+    color: #1e293b;
+}
+
+/* ✅ WHITE GLASS NAVBAR */
+.navbar {
+    background: rgba(240, 240, 240, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.08);
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 12px;
+}
+
+.navbar-brand {
+    color: #1e3a8a !important;
+    font-weight: 600;
+}
+
+.navbar .btn {
+    background: #eef2ff;
+    color: #1e3a8a;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 16px;
+    transition: 0.3s;
+}
+
+.navbar .btn:hover {
+    background: #1e3a8a;
+    color: white;
+}
+
+/* Logo */
+.logo {
+    height: 50px;
+}
+
+/* ✅ MODERN CARDS (MATCH DASHBOARD) */
+.card {
+    border-radius: 18px;
+    border: none;
+    background: linear-gradient(135deg, #ffffff, #eef4ff);
+    box-shadow: 0px 10px 30px rgba(37, 99, 235, 0.1);
+    border-left: 5px solid #2563eb;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Status Badge */
+.status-badge {
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    background: linear-gradient(135deg, #facc15, #fde047);
+    color: #000;
+}
+
+/* ✅ TIMELINE (CLEAN + FIXED SPACING) */
+.timeline {
+    position: relative;
+    margin-left: 10px;
+    padding-left: 30px;
+    border-left: 3px solid #2563eb;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    background: #2563eb;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    border: none;
+    border-radius: 25px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+}
+
+.btn-outline-primary {
+    border-radius: 20px;
+    color: #1e3a8a;
+    border-color: #1e3a8a;
+}
+
+.btn-outline-primary:hover {
+    background: #1e3a8a;
+    color: white;
+}
+
+/* Textarea */
+textarea {
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+<script>
+let user = localStorage.getItem("userRole");
+
+if (!user) {
+    window.location.href = "login.html";
+}
+</script>
+<!-- Navbar -->
+<nav class="navbar p-2">
+    <div class="container-fluid">
+        <span class="navbar-brand d-flex align-items-center gap-2">
+            <img src="logo.png" class="logo">
+            Crime Reporting and Case Management
+        </span>
+
+        <div>
+            <button class="btn btn-outline-primary btn-sm" onclick="goBack()">
+                <i class="bi bi-arrow-left"></i> Back
+            </button>
+            <button class="btn btn-outline-primary btn-sm">Home</button>
+            <button class="btn btn-outline-primary btn-sm" onclick="dashboard()">Dashboard</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- Case Header -->
+    <div class="card p-3 mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h5>Case #CR10124: Theft </h5>
+                <small>Assigned to: Inspector Rahul Sharma</small>
+            </div>
+            <span class="badge bg-warning status-badge">In Progress</span>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <!-- Left Side -->
+        <div class="col-md-6">
+
+            <!-- Incident Details -->
+            <div class="card p-3 mb-4">
+                <h6><i class="bi bi-file-earmark-text"></i> Incident Details</h6>
+                <p><strong>Date:</strong> 02 Jan 2026</p>
+                <p><strong>Location:</strong> Market Area</p>
+                <p><strong>Description:</strong> Theft reported by citizen involving stolen goods from a shop.</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="card p-3">
+                <h6><i class="bi bi-clock-history"></i> Investigation Timeline</h6>
+
+                <div class="timeline mt-3">
+                    <div class="timeline-item">
+                        <strong>Initial Report Filed</strong><br>
+                        <small>02 Jan 2026</small>
+                    </div>
+
+                    <div class="timeline-item">
+                        <strong>Evidence Collected</strong><br>
+                        <small>03 Jan 2026</small>
+                    </div>
+
+                    <div class="timeline-item">
+                        <strong>Witness Statement</strong><br>
+                        <small>04 Jan 2026</small>
+                    </div>
+
+                    <div class="timeline-item">
+                        <strong>Investigation Ongoing</strong><br>
+                        <small>05 Jan 2026</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="col-md-6">
+
+            <!-- Evidence -->
+            <div class="card p-3 mb-4">
+                <h6><i class="bi bi-paperclip"></i> Evidence</h6>
+                <ul>
+                    <li>Photo evidence (shop CCTV)</li>
+                    <li>Witness statement document</li>
+                </ul>
+                <button class="btn btn-sm btn-primary" id="uploadBtn" onclick="goToUpload()">
+                    Upload Evidence
+                </button>
+            </div>
+
+            <!-- Notes -->
+            <div class="card p-3">
+                <h6><i class="bi bi-pencil-square"></i> Officer Notes</h6>
+                <textarea class="form-control mb-3" rows="5" placeholder="Enter investigation notes..."></textarea>
+                <button class="btn btn-primary w-100" onclick="saveNotes()">Save Update</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function saveNotes() {
+    alert("Notes Saved Successfully!");
+}
+
+function goBack() {
+    window.location.href = "policeDashboard.html"; // change to your actual dashboard file
+}
+
+function dashboard() {
+    window.location.href = "policeDashboard.html"; // change to your actual dashboard file
+}
+window.onload = function () {
+    let user = localStorage.getItem("userRole");
+
+    if (user !== "citizen") {
+        document.getElementById("uploadBtn").style.display = "none";
+    }
+};
+
+function goToUpload() {
+    window.location.href = "uploadEvidence.html";
+}
+</script>
+
+</body>
+</html>

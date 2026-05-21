@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Tips</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #f0f7ff);
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    margin: 10px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.08);
+}
+
+.navbar-brand {
+    color: #1e3a8a !important;
+    font-weight: 600;
+}
+
+.logo {
+    height: 45px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.header h1 {
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+/* Cards */
+.tip-card {
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ffffff, #eef4ff);
+    box-shadow: 0px 10px 25px rgba(37, 99, 235, 0.1);
+    padding: 20px;
+    transition: 0.3s;
+    border-left: 5px solid #2563eb;
+}
+
+.tip-card:hover {
+    transform: translateY(-5px);
+}
+
+.tip-icon {
+    font-size: 28px;
+    color: #2563eb;
+}
+
+/* Back Button */
+.btn-back {
+    border-radius: 20px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    border: none;
+}
+
+.btn-back:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar p-2">
+    <div class="container-fluid">
+
+        <span class="navbar-brand d-flex align-items-center gap-2">
+            <img src="Logo.png" class="logo">
+            Safety Tips
+        </span>
+
+        <!-- ✅ BACK BUTTON -->
+        <button class="btn btn-back btn-sm" onclick="goBack()">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Stay Safe, Stay Alert</h1>
+        <p class="text-muted">Follow these important safety tips to protect yourself and others</p>
+    </div>
+
+    <!-- TIPS -->
+    <div class="row mt-4 g-4">
+
+        <div class="col-md-4">
+            <div class="tip-card">
+                <div class="tip-icon"><i class="bi bi-shield-lock"></i></div>
+                <h5 class="mt-2">Protect Personal Info</h5>
+                <p>Do not share sensitive information like OTPs, passwords, or bank details.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tip-card">
+                <div class="tip-icon"><i class="bi bi-geo-alt"></i></div>
+                <h5 class="mt-2">Be Aware</h5>
+                <p>Stay alert in public places and avoid isolated areas.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tip-card">
+                <div class="tip-icon"><i class="bi bi-phone"></i></div>
+                <h5 class="mt-2">Emergency Contacts</h5>
+                <p>Keep important numbers saved for quick access.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tip-card">
+                <div class="tip-icon"><i class="bi bi-camera-video"></i></div>
+                <h5 class="mt-2">Use Evidence</h5>
+                <p>Record incidents safely and report with proof if possible.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tip-card">
+                <div class="tip-icon"><i class="bi bi-exclamation-triangle"></i></div>
+                <h5 class="mt-2">Report Activity</h5>
+                <p>Report suspicious activity immediately to authorities.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="tip-card">
+                <div class="tip-icon"><i class="bi bi-house-lock"></i></div>
+                <h5 class="mt-2">Secure Home</h5>
+                <p>Lock doors and verify unknown visitors.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+// ✅ BACK FUNCTION
+function goBack() {
+    if (document.referrer !== "") {
+        window.history.back();   // go to previous page (dashboard, home, etc.)
+    } else {
+        // fallback if no history
+        let role = localStorage.getItem("userRole");
+
+        if (role === "citizen") {
+            window.location.href = "citizendashboard.html";
+        } 
+        else if (role === "police") {
+            window.location.href = "policeDashboard.html";
+        } 
+        else if (role === "admin") {
+            window.location.href = "admin.html";
+        } 
+        else {
+            window.location.href = "index.html";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

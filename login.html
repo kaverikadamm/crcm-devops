@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Login - Crime Reporting System</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+/* ===== BODY ===== */
+body {
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #4facfe, #00c6ff);
+}
+
+/* ===== CONTAINER ===== */
+.login-container {
+    height: 100vh;
+}
+
+/* ===== CARD ===== */
+.login-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ===== LEFT SIDE ===== */
+.login-left {
+    background: linear-gradient(to right, #4facfe, #00c6ff);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px 0 0 15px;
+    padding: 30px;
+    text-align: center;
+}
+
+.login-left img {
+    width: 80%;
+}
+
+/* ===== INPUT ICON ===== */
+.input-group-text {
+    background: #e3f2fd;
+}
+
+/* ===== BUTTON ===== */
+.btn-login {
+    background: linear-gradient(to right, #4facfe, #00c6ff);
+    border: none;
+}
+
+.btn-login:hover {
+    opacity: 0.9;
+}
+
+/* ===== LINKS ===== */
+.login-links a {
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.login-links a:hover {
+    text-decoration: underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container login-container d-flex align-items-center justify-content-center">
+    <div class="row w-100 shadow-lg" style="max-width: 900px; border-radius: 15px; overflow: hidden;">
+
+        <!-- LEFT SIDE -->
+        <div class="col-md-6 d-none d-md-flex login-left">
+            <div>
+                <h2>Welcome Back</h2>
+                <p>Login to track and manage your complaints securely.</p>
+                <img src="https://cdn-icons-png.flaticon.com/512/6195/6195699.png">
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-md-6 bg-white">
+            <div class="login-card">
+
+                <h3 class="mb-4 text-center">Login</h3>
+
+                <!-- EMAIL -->
+                <div class="input-group mb-3">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input type="email" class="form-control" placeholder="Email">
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="input-group mb-3">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" id="password" class="form-control" placeholder="Password">
+                    <button class="btn btn-outline-secondary" onclick="togglePassword()">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+
+                <!-- LOGIN BUTTON -->
+                <button class="btn btn-login w-100 text-white" onclick="loginUser()">Login</button>
+
+                <!-- LINKS -->
+                <div class="login-links mt-3 d-flex justify-content-between">
+                    <a href="forgotPassword.html">Forgot Password?</a>
+                    <a href="register.html">Register</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function loginUser() {
+
+    let email = document.querySelector("input[type='email']").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    // ✅ Empty field validation
+    if (email === "" || password === "") {
+        alert("Please enter both email and password");
+        return;
+    }
+
+    // ✅ Email format validation
+    if (!email.includes("@") || !email.includes(".")) {
+        alert("Enter a valid email address");
+        return;
+    }
+
+    // ✅ Password length check
+    if (password.length < 3) {
+        alert("Password must be at least 3 characters");
+        return;
+    }
+
+    // ✅ Check registered user
+    let storedUser = JSON.parse(localStorage.getItem("registeredUser"));
+
+    if (storedUser && email === storedUser.email && password === storedUser.password) {
+
+        localStorage.setItem("userRole", storedUser.role);
+        localStorage.setItem("loggedInUser", JSON.stringify(storedUser));
+
+        if (storedUser.role === "citizen") {
+            window.location.href = "index.html";
+        } 
+        else if (storedUser.role === "police") {
+            window.location.href = "policeDashboard.html";
+        }
+
+        return;
+    }
+
+    // ✅ Static users
+    if(email === "citizen@gmail.com" && password === "123") {
+
+        localStorage.setItem("userRole", "citizen");
+
+        localStorage.setItem("loggedInUser", JSON.stringify({
+            name: "Citizen User",
+            email: "citizen@gmail.com",
+            phone: "9876543210",
+            role: "citizen",
+            address: "MIDC Ratnagiri",
+            city: "Ratnagiri"   // ✅ fixed key name
+        }));
+
+        window.location.href = "citizendashboard.html";
+    }
+    else if(email === "police@gmail.com" && password === "123") {
+
+        localStorage.setItem("userRole", "police");
+
+        localStorage.setItem("loggedInUser", JSON.stringify({
+            name: "Inspector Rahul Sharma",
+            email: "police@gmail.com",
+            phone: "9876543210",
+            department: "Crime Branch",
+            badge: "POL12345",
+            role: "police"
+        }));
+
+        window.location.href = "policeDashboard.html";
+    }
+    else if(email === "admin@gmail.com" && password === "123") {
+
+        localStorage.setItem("userRole", "admin");
+
+        localStorage.setItem("loggedInUser", JSON.stringify({
+            name: "Admin",
+            email: "admin@gmail.com",
+            role: "admin"
+        }));
+
+        window.location.href = "admin.html";
+    }
+    else {
+        alert("Invalid email or password");
+    }
+}
+</script>
+</body>
+</html> 

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crime Reporting System - Register</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f2f6fc;
+}
+
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.register-box{
+    width:850px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+    display:flex;
+    overflow:hidden;
+}
+
+.left{
+    width:40%;
+    background:#0d47a1;
+    color:#fff;
+    padding:40px 25px;
+    text-align:center;
+}
+
+.left h1{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.left p{
+    font-size:16px;
+    line-height:1.6;
+}
+
+.right{
+    width:60%;
+    padding:35px;
+}
+
+.right h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0d47a1;
+}
+
+.role-select{
+    margin-bottom:20px;
+}
+
+.role-select label{
+    margin-right:20px;
+    font-weight:bold;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+    color:#333;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#0d47a1;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#1565c0;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.login-link a{
+    text-decoration:none;
+    color:#0d47a1;
+    font-weight:bold;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="register-box">
+
+<!-- Left -->
+<div class="left">
+    <h1>Crime Reporting System</h1>
+
+    <p style="margin:15px 0;">
+        Secure • Fast • Reliable
+    </p>
+
+    <!-- ICON -->
+    <img src="https://cdn-icons-png.flaticon.com/512/6195/6195699.png" 
+         style="width:110px; margin:20px 0;">
+
+    <p style="font-size:14px; opacity:0.9;">
+        Create your account to get started.
+    </p>
+</div>
+
+<!-- Right -->
+<div class="right">
+<h2>Create Account</h2>
+
+<form onsubmit="goToLogin(event)">
+
+<!-- Role -->
+<div class="role-select">
+<label><input type="radio" name="role" value="citizen" checked onclick="showFields()"> Citizen</label>
+<label><input type="radio" name="role" value="police" onclick="showFields()"> Police Officer</label>
+</div>
+
+<!-- Common Fields -->
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" required>
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" required>
+</div>
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="text" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" required>
+</div>
+
+<div class="input-group">
+<label>Confirm Password</label>
+<input type="password" required>
+</div>
+
+<!-- Citizen -->
+<div id="citizenFields">
+
+<div class="input-group">
+<label>Address</label>
+<textarea required></textarea>
+</div>
+
+<div class="input-group">
+<label>City</label>
+<input type="text" required>
+</div>
+
+</div>
+
+<!-- Police -->
+<div id="policeFields" class="hidden">
+
+<div class="input-group">
+<label>Department</label>
+<input type="text">
+</div>
+
+<div class="input-group">
+<label>Badge ID</label>
+<input type="text">
+</div>
+
+<div class="input-group">
+<label>Police Station</label>
+<input type="text">
+</div>
+
+</div>
+
+<button type="submit">Register</button>
+
+<div class="login-link">
+Already have account? <a href="login.html">Login</a>
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+
+<script>
+function showFields() {
+    let role = document.querySelector('input[name="role"]:checked').value;
+
+    if(role === "citizen"){
+        document.getElementById("citizenFields").style.display = "block";
+        document.getElementById("policeFields").style.display = "none";
+    } else {
+        document.getElementById("citizenFields").style.display = "none";
+        document.getElementById("policeFields").style.display = "block";
+    }
+}
+
+function goToLogin(event){
+    event.preventDefault();
+
+    let role = document.querySelector('input[name="role"]:checked').value;
+    let inputs = document.querySelectorAll("input, textarea");
+
+    let name = inputs[0].value.trim();
+    let email = inputs[1].value.trim();
+    let phone = inputs[2].value.trim();
+    let password = inputs[3].value.trim();
+    let confirmPassword = inputs[4].value.trim();
+
+    // ✅ Empty validation
+    if (!name || !email || !phone || !password || !confirmPassword) {
+        alert("All fields are required!");
+        return;
+    }
+
+    // ✅ Name validation
+   if (!/^[A-Za-z\s]{3,}$/.test(name)) {
+    alert("Name should contain only letters (min 3 characters)");
+    return;
+}
+
+    // ✅ Email validation
+    // if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    //     alert("Enter a valid email address");
+    // return;
+    // }
+
+    // ✅ Phone validation (10 digits)
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Enter a valid 10-digit phone number");
+        return;
+    }
+
+    // ✅ Password validation
+    if (password.length < 3) {
+        alert("Password must be at least 3 characters");
+        return;
+    }
+
+    // ✅ Confirm password match
+    if (password !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+    }
+
+    let userData = {
+        role: role,
+        name: name,
+        email: email,
+        phone: phone,
+        password: password
+    };
+
+    if(role === "citizen"){
+
+        let address = document.querySelectorAll("textarea")[0].value.trim();
+        let city = inputs[5].value.trim();
+
+        if (!address || !city) {
+            alert("Please fill Address and City");
+            return;
+        }
+
+        userData.address = address;
+        userData.city = city;
+
+    } else {
+
+        let department = inputs[5].value.trim();
+        let badge = inputs[6].value.trim();
+        let station = inputs[7].value.trim();
+
+        if (!department || !badge || !station) {
+            alert("Please fill all police details");
+            return;
+        }
+
+        userData.department = department;
+        userData.badge = badge;
+        userData.station = station;
+    }
+
+    // ✅ Save user
+    localStorage.setItem("registeredUser", JSON.stringify(userData));
+
+    alert("Registration Successful!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

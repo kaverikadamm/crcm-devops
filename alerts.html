@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Alerts</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body { background: linear-gradient(135deg,#dbeafe,#f0f7ff); font-family:'Segoe UI'; }
+
+.navbar {
+background: rgba(255,255,255,0.9);
+margin:10px;
+border-radius:12px;
+}
+
+.navbar-brand { color:#1e3a8a!important; font-weight:600; }
+
+.logo { height:50px; }
+
+.card {
+border-radius:18px;
+background: linear-gradient(135deg,#ffffff,#eef4ff);
+border-left:5px solid #ef4444;
+}
+
+.alert-item {
+padding:15px;
+border-radius:12px;
+background:#fee2e2;
+margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+    <script>
+        let user = localStorage.getItem("userRole");
+
+        if (!user) {
+        window.location.href = "login.html";
+        }
+    </script>
+
+<nav class="navbar p-2">
+<div class="container-fluid">
+<span class="navbar-brand d-flex align-items-center gap-2">
+<img src="logo.png" class="logo"> Alerts
+</span>
+<button class="btn btn-sm btn-outline-primary" onclick="goBack()">Back</button>
+</div>
+</nav>
+
+<div class="container mt-4">
+
+<div class="card p-3">
+<h5>System Alerts</h5>
+
+<div class="alert-item">⚠ High Priority Theft Case</div>
+<div class="alert-item">⚠ Missing Person Report</div>
+
+</div>
+
+</div>
+
+<script>
+function goBack(){
+window.location.href="dashboard.html";
+}
+
+function navigate(page) {
+
+    if (page === "home") {
+        window.location.href = "policeDashboard.html";
+    }
+    else if (page === "complaints") {
+        window.location.href = "view-complaints.html";
+    }
+    else if (page === "pending") {
+        window.location.href = "pending-cases.html";
+    }
+    else if (page === "alerts") {
+        window.location.href = "alerts.html";
+    }
+}
+
+function openCase(id) {
+    window.location.href = "case-investigation.html?caseId=" + id;
+}
+function goBack() {
+    window.location.href = "policeDashboard.html"; // change to your actual dashboard file
+}
+</script>
+
+</body>
+</html>
